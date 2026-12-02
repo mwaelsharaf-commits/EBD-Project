@@ -1,0 +1,184 @@
+/* ===== Business pages: sidebar + content ===== */
+
+.business-layout {
+  display: flex;
+  flex-wrap: wrap;            /* on a phone, the sidebar goes on top */
+  gap: 24px;
+  max-width: 1150px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+/* ----- Sidebar ----- */
+
+.sidebar {
+  flex: 1 1 240px;
+  max-width: 280px;
+  align-self: flex-start;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(60, 40, 20, 0.08);
+  overflow: hidden;
+}
+
+.sidebar-top {
+  padding: 24px 16px 28px;
+  text-align: center;
+  color: #fff;
+  background: var(--teal);
+  border-bottom-right-radius: 40px;
+}
+
+.sidebar-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sidebar-name { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.sidebar-role { margin: 2px 0 0; font-size: 0.9rem; opacity: 0.9; }
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 16px;
+}
+
+.sidebar-links a {
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.sidebar-links a:hover { background: var(--field); }
+
+/* The page you are on (NavLink adds "active") */
+.sidebar-links a.active {
+  background: #d9694a;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(217, 105, 74, 0.3);
+}
+
+/* ----- Publish form ----- */
+
+.publish-main {
+  flex: 999 1 520px;          /* takes the rest of the width */
+  min-width: 0;
+}
+
+.publish-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #8c2f22;
+}
+
+.publish-subtitle { margin: 4px 0 20px; color: var(--muted); }
+
+.publish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(60, 40, 20, 0.08);
+}
+
+.publish-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.publish-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.publish-field b { color: #d9694a; }   /* the red star */
+
+.publish-field input,
+.publish-field select,
+.publish-field textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.publish-field input:focus,
+.publish-field select:focus,
+.publish-field textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.publish-field textarea { resize: vertical; }
+
+.publish-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #b3261e;
+}
+
+.publish-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.btn-clear,
+.btn-publish {
+  min-width: 180px;
+  padding: 14px 24px;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.btn-clear {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+}
+
+.btn-publish {
+  border: 0;
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(28, 81, 75, 0.3);
+}
+
+.btn-publish:hover { background: var(--teal-dark); }
+
+/* ----- Header links for business accounts ----- */
+
+.header-links { display: flex; gap: 18px; }
+
+.header-links a {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--teal);
+}
+
+.header-links a:hover { text-decoration: underline; }

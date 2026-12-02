@@ -19,9 +19,10 @@ export default function Header() {
       </Link>
 
       {user?.role === "business" && (
-        <Link to="/business-slots">
-          Business Slots
-        </Link>
+        <nav className="header-links">
+          <Link to="/publish-slot">Publish Slot</Link>
+          <Link to="/business-slots">My Slots</Link>
+        </nav>
       )}
 
       {user && (
