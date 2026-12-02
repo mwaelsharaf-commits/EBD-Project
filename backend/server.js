@@ -4,6 +4,7 @@ import { connectDB } from "./db.js";
 
 import authRoutes from "./routes/authRoutes.js";
 import businessSlotRoutes from "./routes/businessSlotRoutes.js";
+import slotRoutes from "./routes/slotRoutes.js";
 
 const app = express();
 
@@ -32,6 +33,9 @@ app.use("/api/auth", authRoutes);
 
 // Business slot management
 app.use("/api/business-slots", businessSlotRoutes);
+
+// publish a slot
+app.use("/api/slots", slotRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
