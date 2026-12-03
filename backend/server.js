@@ -5,6 +5,8 @@ import { connectDB } from "./db.js";
 import authRoutes from "./routes/authRoutes.js";
 import businessSlotRoutes from "./routes/businessSlotRoutes.js";
 import slotRoutes from "./routes/slotRoutes.js";
+import dealRoutes from "./routes/dealRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 const app = express();
 
@@ -36,6 +38,10 @@ app.use("/api/business-slots", businessSlotRoutes);
 
 // publish a slot
 app.use("/api/slots", slotRoutes);
+
+// Browse deals and book a slot
+app.use("/api/deals", dealRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
