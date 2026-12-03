@@ -11,9 +11,5 @@ export default function Home() {
   }
 
   // Customers: the deals list will come here 
-  return (
-    <main className="page">
-      <h1>Deals</h1>
-    </main>
-  );
+  return <Navigate to="/deals" />;
 }

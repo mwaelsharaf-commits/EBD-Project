@@ -25,6 +25,13 @@ export default function Header() {
         </nav>
       )}
 
+        {user?.role === "customer" && (
+          <nav className="header-links">
+            <Link to="/deals">Deals</Link>
+            <Link to="/my-bookings">My Bookings</Link>
+        </nav>
+      )}
+
       {user && (
         <div className="header-user">
           <span>{user.businessName || user.name}</span>
