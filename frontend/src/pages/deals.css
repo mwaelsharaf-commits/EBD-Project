@@ -106,3 +106,135 @@
 .header-links { display: flex; gap: 18px; }
 .header-links a { font-weight: 700; text-decoration: none; color: var(--teal); }
 .header-links a:hover { text-decoration: underline; }
+
+/* Booking action buttons */
+.booking-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.booking-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-booking-btn,
+.cancel-booking-btn,
+.modal-save-btn,
+.modal-close-btn,
+.modal-delete-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-booking-btn {
+  background: #1c5148;
+  color: white;
+}
+
+.cancel-booking-btn {
+  background: #f4e3df;
+  color: #963f45;
+}
+
+.edit-booking-btn:hover,
+.modal-save-btn:hover {
+  background: #153e37;
+}
+
+.cancel-booking-btn:hover {
+  background: #efd2cd;
+}
+
+/* Modal background */
+.booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 30, 27, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Modal box */
+.booking-modal {
+  background: #fffaf5;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.booking-modal h2 {
+  color: #963f45;
+  margin: 0 0 12px;
+}
+
+.booking-modal p {
+  color: #77736e;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.booking-modal label {
+  display: block;
+  color: #343b36;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.booking-modal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded3c9;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.booking-modal input:focus {
+  outline: 2px solid #963f45;
+  border-color: transparent;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-save-btn {
+  background: #1c5148;
+  color: white;
+}
+
+.modal-delete-btn {
+  background: #963f45;
+  color: white;
+}
+
+.modal-delete-btn:hover {
+  background: #7c3037;
+}
+
+.modal-close-btn {
+  background: #eee5dc;
+  color: #514943;
+}
+
+.modal-close-btn:hover {
+  background: #e3d7cc;
+}

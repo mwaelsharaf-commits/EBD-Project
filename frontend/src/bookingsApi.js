@@ -22,3 +22,17 @@ export function bookSlot(slotId, spots) {
 export function getMyBookings() {
   return api("/bookings/mine");
 }
+// Update the number of spots in a booking
+export function updateBooking(id, spots) {
+  return api(`/bookings/${id}`, {
+    method: "PUT",
+    body: { spots }
+  });
+}
+
+// Cancel a booking
+export function cancelBooking(id) {
+  return api(`/bookings/${id}`, {
+    method: "DELETE"
+  });
+}

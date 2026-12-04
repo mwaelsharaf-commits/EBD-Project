@@ -101,3 +101,115 @@ export async function getMyBookings(req, res) {
 
   res.json(bookings);
 }
+
+// =====================================
+// USE CASE 5: A CUSTOMER CHANGES A BOOKING
+// PUT /api/bookings/:id
+// =====================================
+
+export async function updateBooking(req, res) {
+  // 1. Only customers can change bookings
+  if (req.user.role !== "customer") {
+    return res.status(403).json({ error: "Only customers can change bookings." });
+  }
+
+  // 2. Get the booking ID and new number of spots
+  const { id } = req.params;
+  const newSpots = Number(req.body.spots);
+
+  // 3. Check the booking ID and number of spots
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ error: "Invalid booking ID." });
+  }
+
+  if (!Number.isInteger(newSpots) || newSpots < 1) {
+    return res.status(400).json({ error: "Please choose at least 1 spot." });
+  }
+
+  // 4. Find the booking
+  const booking = await Booking.findById(id);
+
+  if (!booking) {
+    return res.status(404).json({ error: "Booking not found." });
+  }
+
+  // 5. Check that this booking belongs to the logged-in customer
+  if (booking.customer.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ error: "You cannot change this booking." });
+  }
+
+  // 6. Find the slot connected to the booking
+  const slot = await Slot.findById(booking.slot);
+
+  if (!slot) {
+    return res.status(404).json({ error: "Slot not found." });
+  }
+
+  // 7. Calculate the difference in spots
+  const difference = newSpots - booking.spots;
+
+  // 8. Check if enough spots are available
+  if (difference > slot.spotsLeft) {
+    return res.status(400).json({ error: `Only ${slot.spotsLeft} spots left.` });
+  }
+
+  // 9. Update the available spots
+  slot.spotsLeft = slot.spotsLeft - difference;
+  await slot.save();
+
+  // 10. Update the booking
+  booking.spots = newSpots;
+  booking.totalPrice = newSpots * slot.dealPrice;
+  await booking.save();
+
+  // 11. Send the updated booking
+  res.json(booking);
+}
+// =====================================
+// USE CASE 5: A CUSTOMER CANCELS A BOOKING
+// DELETE /api/bookings/:id
+// =====================================
+
+export async function cancelBooking(req, res) {
+  // 1. Only customers can cancel bookings
+  if (req.user.role !== "customer") {
+    return res.status(403).json({ error: "Only customers can cancel bookings." });
+  }
+
+  // 2. Get the booking ID
+  const { id } = req.params;
+
+  // 3. Check the booking ID
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ error: "Invalid booking ID." });
+  }
+
+  // 4. Find the booking
+  const booking = await Booking.findById(id);
+
+  if (!booking) {
+    return res.status(404).json({ error: "Booking not found." });
+  }
+
+  // 5. Check that the booking belongs to the logged-in customer
+  if (booking.customer.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ error: "You cannot cancel this booking." });
+  }
+
+  // 6. Find the slot connected to the booking
+  const slot = await Slot.findById(booking.slot);
+
+  if (!slot) {
+    return res.status(404).json({ error: "Slot not found." });
+  }
+
+  // 7. Return the booked spots to the slot
+  slot.spotsLeft = slot.spotsLeft + booking.spots;
+  await slot.save();
+
+  // 8. Delete the booking
+  await Booking.findByIdAndDelete(id);
+
+  // 9. Send a success message
+  res.json({ message: "Booking cancelled successfully." });
+}
