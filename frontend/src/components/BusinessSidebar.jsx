@@ -25,7 +25,6 @@ export default function BusinessSidebar() {
       <nav className="sidebar-links">
         <NavLink to="/publish-slot">+ Publish Slot</NavLink>
         <NavLink to="/business-slots">My Slots</NavLink>
-        <NavLink to="/business-bookings">Bookings</NavLink>
       </nav>
     </aside>
   );

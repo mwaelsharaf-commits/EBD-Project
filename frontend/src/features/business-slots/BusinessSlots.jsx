@@ -42,7 +42,7 @@ function getStatus(slot) {
   const start = new Date(slot.startTime).getTime();
 
   if (start <= Date.now()) return "past";
-  if (slot.spotsLeft === 0) return "upcoming";
+  if (slot.spotsLeft === 0) return "fully booked";
   return "active";
 }
 
@@ -71,7 +71,7 @@ function SlotCard({ slot, onEdit, onDelete }) {
           <Flame size={15} />
           {slot.spotsLeft} spots left
         </p>
-      </div>
+      </div> 
 
       <div className="business-slot-prices">
         <del>{money(slot.originalPrice)}</del>
@@ -155,8 +155,8 @@ export default function BusinessSlots() {
       active: slots.filter(
         (slot) => getStatus(slot) === "active"
       ),
-      upcoming: slots.filter(
-        (slot) => getStatus(slot) === "upcoming"
+          "fully booked": slots.filter(
+        (slot) => getStatus(slot) === "fully booked"
       ),
       past: slots.filter(
         (slot) => getStatus(slot) === "past"
@@ -319,7 +319,7 @@ export default function BusinessSlots() {
           role="group"
           aria-label="Filter business slots"
         >
-          {["active", "upcoming", "past"].map((name) => (
+          {["active", "fully booked", "past"].map((name) => (
             <button
               type="button"
               key={name}
