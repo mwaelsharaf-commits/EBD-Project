@@ -7,6 +7,7 @@ import businessSlotRoutes from "./routes/businessSlotRoutes.js";
 import slotRoutes from "./routes/slotRoutes.js";
 import dealRoutes from "./routes/dealRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import notificationRoutes from "./nearby-notifications/notificationRoutes.js";
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use("/api/slots", slotRoutes);
 // Browse deals and book a slot
 app.use("/api/deals", dealRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
