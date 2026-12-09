@@ -102,9 +102,6 @@ const bookingSchema = new mongoose.Schema({
 
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
-
 ### Back end
 
 ```bash
@@ -120,7 +117,21 @@ The API runs on http://localhost:3000.
 |---|---|
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
+| `MONGODB_DB_NAME` | Optional. The database name inside the cluster (default: `forsa`) |
+| `FRONTEND_URL` | Optional. The front end's address, used for links in notification emails (default: `http://localhost:5173`) |
+| `EMAIL_MODE` | Only for the notification worker: `preview` prints the emails in the terminal, `emailjs` sends real emails |
+| `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY`, `EMAILJS_PRIVATE_KEY` | Only needed when `EMAIL_MODE=emailjs`: the keys of an EmailJS account |
+| `NOTIFICATION_POLL_MS` | Optional. How often the worker checks for new deals, in milliseconds (default: `5000`) |
+| `NOTIFICATION_LOOKBACK_HOURS` | Optional. How far back the worker looks for new deals, in hours (default: `24`) |
+
+#### Nearby deal emails (optional extra feature)
+
+The app works without this. To try it, set `EMAIL_MODE=preview` in `.env` and, in a second terminal:
+
+```bash
+cd backend
+npm run notifications
+```
 
 ### Front end
 
@@ -130,4 +141,4 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+The app runs on http://localhost:5173.
