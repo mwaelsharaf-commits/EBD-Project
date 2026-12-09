@@ -6,6 +6,6 @@ export async function connectDB() {
   // The connection string, from .env
   const uri = process.env.MONGODB_URI;
   // dbName picks the database inside your cluster
-  await mongoose.connect(uri, { dbName: "forsa" });
+  await mongoose.connect(uri, { dbName: process.env.MONGODB_DB_NAME || "forsa" });
   console.log("Connected to MongoDB");
 }
