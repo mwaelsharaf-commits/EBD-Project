@@ -1,3 +1,4 @@
+import SlotPhoto from "../../components/SlotPhoto";
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -8,7 +9,6 @@ import {
   Pencil,
   Trash2,
   Plus,
-  Image as ImageIcon,
   X,
   Save,
   Flame,
@@ -47,16 +47,11 @@ function getStatus(slot) {
 }
 
 function SlotCard({ slot, onEdit, onDelete }) {
-  const photo = slot.imageUrl || slot.photoUrl;
 
   return (
     <article className="business-slot-card">
       <div className="business-slot-photo">
-        {photo ? (
-          <img src={photo} alt={slot.serviceName} />
-        ) : (
-          <ImageIcon size={30} />
-        )}
+        <SlotPhoto slot={slot} />
       </div>
 
       <div className="business-slot-details">

@@ -1,3 +1,4 @@
+import SlotPhoto from "../components/SlotPhoto";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, Flame } from "lucide-react";
@@ -46,6 +47,7 @@ export default function Deals() {
       <div className="deals-grid">
         {deals.map((deal) => (
           <article key={deal._id} className="deal-card">
+            <SlotPhoto slot={deal} />
             <span className="deal-category">{deal.category}</span>
             <h3>{deal.serviceName}</h3>
 

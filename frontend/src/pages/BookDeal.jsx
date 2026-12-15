@@ -1,3 +1,4 @@
+import SlotPhoto from "../components/SlotPhoto";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CalendarDays, Clock3, Flame } from "lucide-react";
@@ -61,6 +62,7 @@ export default function BookDeal() {
   return (
     <main className="deals-page">
       <form className="book-card" onSubmit={handleSubmit}>
+        <SlotPhoto slot={deal} />
         <span className="deal-category">{deal.category}</span>
         <h1 className="deals-title">{deal.serviceName}</h1>
         {deal.description && <p className="deals-subtitle">{deal.description}</p>}
