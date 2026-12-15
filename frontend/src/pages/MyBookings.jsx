@@ -1,3 +1,4 @@
+import SlotPhoto from "../components/SlotPhoto";
 
 import { useEffect, useState } from "react";
 import { CalendarDays, Users } from "lucide-react";
@@ -102,6 +103,7 @@ export default function MyBookings() {
       <div className="bookings-list">
         {bookings.map((booking) => (
           <article key={booking._id} className="booking-card">
+            <SlotPhoto slot={booking.slot} />
             <div>
               <h3>{booking.slot.serviceName}</h3>
 

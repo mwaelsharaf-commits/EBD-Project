@@ -25,7 +25,7 @@ export default function NotificationSettings() {
   if (user.role === 'business') return <Navigate to="/location-settings" replace/>;
   return <main className="nearby-page nearby-page-discover">
     {loading ? <p role="status">Loading your saved location…</p> : error ? <p className="nearby-error" role="alert">{error}</p> : preferences ? <>
-      <div className="nearby-saved-bar"><MapPin size={17}/><span>Saved location · Within {preferences.radiusKm} km</span><Link to={settings} title="Change location" aria-label="Change location"><MapPin size={19}/></Link></div>
+      <div className="nearby-saved-bar"><MapPin size={17}/><span>Saved location · Within {preferences.radiusKm} km</span></div>
       <NearbyDeals key={user._id || user.id}/>
     </> : <section className="nearby-discovery nearby-empty nearby-location-empty"><MapPin size={32}/><h2>Good things are near.</h2><p>Set your location to {deal ? 'discover the offer from your email and other nearby deals' : 'discover nearby deals'}.</p><Link className="nearby-offer-cta" to={settings}>Set my location</Link></section>}
   </main>;

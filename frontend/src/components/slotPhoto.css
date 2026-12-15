@@ -1,0 +1,26 @@
+.slot-photo {
+  position: relative;
+  overflow: hidden;
+  background: #e6ede5;
+  aspect-ratio: 1.85;
+  border-radius: 15px;
+  flex: none;
+  width: 100%;
+}
+.slot-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.slot-tile {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  background: url('/slot-photos.webp') no-repeat;
+  background-size: 424% 424%;
+  background-position: calc((var(--col) * 106 + 3) * 100% / 324) calc((var(--row) * 106 + 3) * 100% / 324);
+}
+.nearby-offer > .slot-photo { margin-bottom: 15px; }
+.business-slot-photo > .slot-photo { height: 100%; border-radius: inherit; }
+.booking-card > .slot-photo { width: 100px; aspect-ratio: 1.1; }
+@media (max-width: 540px) {
+  .booking-card > .slot-photo { width: 100%; aspect-ratio: 2; }
+}

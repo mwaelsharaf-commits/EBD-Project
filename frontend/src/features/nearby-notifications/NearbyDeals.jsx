@@ -1,3 +1,4 @@
+import SlotPhoto from "../../components/SlotPhoto";
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../../api';
@@ -52,6 +53,7 @@ export default function NearbyDeals({ refreshVersion }) {
           const discount = deal.originalPrice > 0 ? Math.round((1 - deal.dealPrice / deal.originalPrice) * 100) : 0;
           return <article key={deal._id} ref={highlighted ? selectedRef : null} className={`nearby-offer${highlighted ? ' nearby-offer-selected' : ''}`}>
             {highlighted && <div className="nearby-email-label">✉ OFFER FROM YOUR EMAIL</div>}
+            <SlotPhoto slot={deal} />
             <div className="nearby-offer-top"><span className="nearby-category">{deal.category || 'NEARBY DEAL'}</span><span className="nearby-discount">{discount}% OFF</span></div>
             <h3>{deal.serviceName}</h3><p className="nearby-business-name">{deal.businessName}</p>
             <p className="nearby-offer-distance">📍 {deal.distanceKm < 0.1 ? 'Very close to you' : `${deal.distanceKm.toFixed(1)} km away`}</p>
